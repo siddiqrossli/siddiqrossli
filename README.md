@@ -66,7 +66,6 @@
       <a href="https://skillicons.dev">
         <img src="https://skillicons.dev/icons?i=grafana,rabbitmq" alt="Grafana, RabbitMQ" />
       </a>
-      <br />
       <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n" />
       <img src="https://img.shields.io/badge/Node--RED-8F0000?style=flat-square&logo=nodered&logoColor=white" alt="Node-RED" />
       <img src="https://img.shields.io/badge/Odoo-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Odoo" />
