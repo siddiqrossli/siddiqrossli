@@ -1,7 +1,7 @@
 # Hi there, I'm Siddiq 👋
 
 <p align="left">
-  <strong>Muhamad Siddiq Rossli</strong> — final-year Computer Science student at UiTM (CGPA 3.74, Dean's List every semester) and Data Engineering Intern at ERS Energy. I build software and automations that remove manual data work, and AI tools that turn speech and text into something useful. Looking for graduate roles in software development and data automation in Malaysia, available from January 2027.
+  <strong>Muhamad Siddiq Rossli</strong> — a Computer Science student from Malaysia who likes turning messy, manual work into systems that simply run. I work across data pipelines, automation, web apps and machine learning, and I care most about understanding why something breaks before I try to fix it.
 </p>
 
 ---
@@ -108,11 +108,13 @@
 
 ## 📌 About Me
 
-- 🏢 **Data Engineering Intern, ERS Energy (Sep – Dec 2026)**: Restored a solar production dashboard that showed "No Data" within 3 days by tracing it to an offline power feeder (Grafana, Node-RED, PostgreSQL). Built an n8n workflow that copies Sales Order data from Odoo into Google Sheets in 4 working days, and fixed 3 more monitoring faults.
-- ☀️ **Open Solar Data Platform**: End-to-end pipeline (Python, RabbitMQ, PostgreSQL, Grafana, FastAPI) with a 72-hour solar forecast, Telegram alerts via n8n, Docker Compose and CI on GitHub Actions.
-- 🎙️ **[ClassScript](https://github.com/siddiqrossli/Wav2Vec2-Transformer-ASR-Lecture-Transcription-System)** (final year project): Fine-tuned a Wav2Vec 2.0 speech-to-text model (PyTorch) to a 95.86% word recognition rate and built a web app (Flask) with transcripts, summaries, quizzes and a lecture chatbot. [Live demo](https://siddiqrossli-classscript-app.hf.space)
-- 🧪 **More projects**: Hostel Management System (Java, MySQL), Game Review Sentiment Analysis (Python), Fox Image Recognition (MATLAB), Club Performance Dashboard (Power BI). See my [portfolio](https://siddiqrossli.vercel.app/).
-- 🎓 **Education**: Bachelor of Computer Science (Hons.), Universiti Teknologi MARA, Kuala Terengganu (2023 – present). Founder and first President of the UiTM Kuala Terengganu Chess Club.
+- 🔍 **I look for the cause, not the symptom**: when a dashboard goes blank or an alert goes to the wrong person, I trace it through every connected part until I know the real reason. Most of what I've learnt in the field came from following a problem back to its source.
+- ⚙️ **I like automation that removes repeat work**: connecting tools so data moves on its own instead of being copied by hand, with n8n, Node-RED, RabbitMQ and PostgreSQL behind it, and Grafana to see what is happening.
+- 🧠 **I use AI where it helps people**: speech, text and images. [ClassScript](https://github.com/siddiqrossli/Wav2Vec2-Transformer-ASR-Lecture-Transcription-System) is my take on it, a lecture-to-text app that also builds summaries and quizzes for revision. [Live demo](https://siddiqrossli-classscript-app.hf.space)
+- 🌱 **I learn by building**: from hostel and bakery systems in Java to solar data pipelines, I pick up a tool by making something real with it. Right now I'm learning data engineering on the job in the solar energy industry.
+- 🤝 **I enjoy sharing what I know**: I founded my university's Chess Club and have given technology talks to school students.
+
+More of my work is on my [portfolio](https://siddiqrossli.vercel.app/).
 
 ---
 
