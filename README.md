@@ -1,7 +1,7 @@
 # Hi there, I'm Siddiq 👋
 
 <p align="left">
-  <strong>Muhamad Siddiq Rossli</strong> — Software Engineer & AI/ML Practitioner passionate about building intelligent systems, full-stack web applications, and scalable data solutions.
+  <strong>Muhamad Siddiq Rossli</strong> — final-year Computer Science student at UiTM (CGPA 3.74, Dean's List every semester) and Data Engineering Intern at ERS Energy. I build software and automations that remove manual data work, and AI tools that turn speech and text into something useful. Looking for graduate roles in software development and data automation in Malaysia, available from January 2027.
 </p>
 
 ---
@@ -108,10 +108,11 @@
 
 ## 📌 About Me
 
-- 🧠 **AI & ML**: Building machine learning models with PyTorch, TensorFlow, and Scikit-learn (Transformers, YOLO, Wav2Vec 2.0).
-- 💻 **Full-Stack Engineering**: Developing interactive frontends with React & Flutter alongside scalable backends in Java (Spring), Flask, and Node.js.
-- 📊 **Data Analytics**: Designing relational schemas and analytical dashboards with PostgreSQL, MySQL, Oracle APEX, and Power BI (DAX, Power Query).
-- ⚙️ **DevOps & Tooling**: Automating workflows with GitHub Actions, containerizing environments with Docker, and developing in Linux.
+- 🏢 **Data Engineering Intern, ERS Energy (Sep – Dec 2026)**: Restored a solar production dashboard that showed "No Data" within 3 days by tracing it to an offline power feeder (Grafana, Node-RED, PostgreSQL). Built an n8n workflow that copies Sales Order data from Odoo into Google Sheets in 4 working days, and fixed 3 more monitoring faults.
+- ☀️ **Open Solar Data Platform**: End-to-end pipeline (Python, RabbitMQ, PostgreSQL, Grafana, FastAPI) with a 72-hour solar forecast, Telegram alerts via n8n, Docker Compose and CI on GitHub Actions.
+- 🎙️ **[ClassScript](https://github.com/siddiqrossli/Wav2Vec2-Transformer-ASR-Lecture-Transcription-System)** (final year project): Fine-tuned a Wav2Vec 2.0 speech-to-text model (PyTorch) to a 95.86% word recognition rate and built a web app (Flask) with transcripts, summaries, quizzes and a lecture chatbot. [Live demo](https://siddiqrossli-classscript-app.hf.space)
+- 🧪 **More projects**: Hostel Management System (Java, MySQL), Game Review Sentiment Analysis (Python), Fox Image Recognition (MATLAB), Club Performance Dashboard (Power BI). See my [portfolio](https://siddiqrossli.vercel.app/).
+- 🎓 **Education**: Bachelor of Computer Science (Hons.), Universiti Teknologi MARA, Kuala Terengganu (2023 – present). Founder and first President of the UiTM Kuala Terengganu Chess Club.
 
 ---
 
@@ -120,5 +121,6 @@
 <p align="left">
   <a href="https://www.linkedin.com/in/siddiqrossli"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:siddiqrossli@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://huggingface.co/siddiqrossli"><img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=000" alt="Hugging Face" /></a>
   <a href="https://github.com/siddiqrossli"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
 </p>
