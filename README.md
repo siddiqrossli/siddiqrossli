@@ -63,12 +63,7 @@
   <tr>
     <td align="right" valign="middle" width="140"><strong>DATA / AUTOMATION</strong></td>
     <td align="left" valign="middle">
-      <a href="https://skillicons.dev">
-        <img src="https://skillicons.dev/icons?i=grafana,rabbitmq" alt="Grafana, RabbitMQ" />
-      </a>
-      <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n" />
-      <img src="https://img.shields.io/badge/Node--RED-8F0000?style=flat-square&logo=nodered&logoColor=white" alt="Node-RED" />
-      <img src="https://img.shields.io/badge/Odoo-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Odoo" />
+      <img src="assets/stack/data-automation.svg" alt="Grafana, RabbitMQ, n8n, Node-RED, Odoo" />
     </td>
   </tr>
 
@@ -86,12 +81,7 @@
   <tr>
     <td align="right" valign="middle" width="140"><strong>SPECIALIZED</strong></td>
     <td align="left" valign="middle">
-      <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=000" alt="Hugging Face" />
-      <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI" />
-      <img src="https://img.shields.io/badge/Oracle%20APEX-F80000?style=flat-square&logo=oracle&logoColor=white" alt="Oracle APEX" />
-      <img src="https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
-      <img src="https://img.shields.io/badge/Apache%20NetBeans-1B6AC6?style=flat-square&logo=apache-netbeans-ide&logoColor=white" alt="Apache NetBeans" />
-      <img src="https://img.shields.io/badge/VMware-607078?style=flat-square&logo=vmware&logoColor=white" alt="VMware" />
+      <img src="assets/stack/specialized.svg" alt="Hugging Face, Power BI, Oracle APEX, FFmpeg, Apache NetBeans, VMware" />
     </td>
   </tr>
 </table>
