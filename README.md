@@ -14,7 +14,7 @@
     <td align="right" valign="middle" width="140"><strong>LANGUAGES</strong></td>
     <td align="left" valign="middle">
       <a href="https://skillicons.dev">
-        <img src="https://skillicons.dev/icons?i=cpp,java,py,js,ts,cs,php,r,powershell" alt="C++, Java, Python, JavaScript, TypeScript, C#, PHP, R, PowerShell" />
+        <img src="https://skillicons.dev/icons?i=cpp,java,py,js,ts,cs,php,r,matlab,powershell" alt="C++, Java, Python, JavaScript, TypeScript, C#, PHP, R, MATLAB, PowerShell" />
       </a>
     </td>
   </tr>
@@ -44,7 +44,7 @@
     <td align="right" valign="middle" width="140"><strong>BACKEND</strong></td>
     <td align="left" valign="middle">
       <a href="https://skillicons.dev">
-        <img src="https://skillicons.dev/icons?i=java,spring,flask,nodejs,php" alt="Java, Spring Boot, Flask, Node.js, PHP" />
+        <img src="https://skillicons.dev/icons?i=java,spring,flask,fastapi,nodejs,php" alt="Java, Spring Boot, Flask, FastAPI, Node.js, PHP" />
       </a>
     </td>
   </tr>
@@ -56,6 +56,20 @@
       <a href="https://skillicons.dev">
         <img src="https://skillicons.dev/icons?i=mysql,postgres,sqlite" alt="MySQL, PostgreSQL, SQLite" />
       </a>
+    </td>
+  </tr>
+
+  <!-- ==================== DATA & AUTOMATION ==================== -->
+  <tr>
+    <td align="right" valign="middle" width="140"><strong>DATA / AUTOMATION</strong></td>
+    <td align="left" valign="middle">
+      <a href="https://skillicons.dev">
+        <img src="https://skillicons.dev/icons?i=grafana,rabbitmq" alt="Grafana, RabbitMQ" />
+      </a>
+      <br />
+      <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n" />
+      <img src="https://img.shields.io/badge/Node--RED-8F0000?style=flat-square&logo=nodered&logoColor=white" alt="Node-RED" />
+      <img src="https://img.shields.io/badge/Odoo-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Odoo" />
     </td>
   </tr>
 
