@@ -19,65 +19,121 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
   /* To edit: change the text in the HTML below. Colours live here. */
   :root {
     color-scheme: light;
-    --bg: #f5f0e6;
-    --text: #2e2a24;
-    --muted: #6f675a;
-    --line: #e0d7c3;
-    --link: #9c4a28;
+    --bg: #eaf0d3;
+    --text: #253b26;
+    --muted: #566852;
+    --line: #c6d1a3;
+    --link: #2f6b2f;
+    --sky-top: #cfe3b8;
+    --sky-bottom: #eaf0d3;
+    --cloud: #f6f9e8;
+    --hill-far: #a5c18c;
+    --hill-mid: #75a06b;
+    --hill-near: #4a7a4a;
+    --panel: #253b26;
+    --panel-line: #9fc4a0;
+    --sun: #f2b84b;
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #1c1a17;
-    --text: #ece6d8;
-    --muted: #a79f90;
-    --line: #38332b;
-    --link: #e0a07a;
+    --bg: #253b26;
+    --text: #eaf0d3;
+    --muted: #a5b196;
+    --line: #3b5a3d;
+    --link: #c5e08f;
+    --sky-top: #182a1a;
+    --sky-bottom: #2f4d31;
+    --cloud: #4a6b4c;
+    --hill-far: #2f5233;
+    --hill-mid: #3a6a3f;
+    --hill-near: #1f3a22;
+    --panel: #0f1f12;
+    --panel-line: #6f9a73;
+    --sun: #f2c14e;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 "Inter", system-ui, sans-serif; transition: background .25s, color .25s; }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 20px 40px; }
-  a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); text-underline-offset: 3px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 19px/1.75 "Source Serif 4", Georgia, serif; transition: background .25s, color .25s; }
+  a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--link); }
-  p { margin: 0 0 16px; }
+  p { margin: 0 0 18px; }
   .muted { color: var(--muted); }
 
-  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
-  h1 { font-size: 1.6rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; margin: 0; }
-  header p { margin: 2px 0 0; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 56px 24px 48px; display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 920px) { .page { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; } .aside { order: -1; } }
 
-  .toggle { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; cursor: pointer; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 36px; }
+  h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+  header p { margin: 6px 0 0; font-size: 1rem; }
+
+  .toggle { flex: none; margin-top: 8px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 10px; cursor: pointer; }
   .toggle:hover { border-color: var(--link); }
-  .toggle svg { width: 17px; height: 17px; }
+  .toggle svg { width: 18px; height: 18px; }
   .toggle .moon { display: block; } .toggle .sun { display: none; }
   :root[data-theme="dark"] .toggle .moon { display: none; }
   :root[data-theme="dark"] .toggle .sun { display: block; }
 
-  h2 { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  /* Bio tabs */
+  .tabs { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); margin-bottom: 26px; font-size: 1rem; }
+  .tabs .label { color: var(--muted); padding-bottom: 10px; }
+  .tabs div { display: flex; gap: 20px; }
+  .tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; padding: 0 0 10px; margin-bottom: -1px; cursor: pointer; }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+  .bio[hidden] { display: none; }
 
-  .item { margin-bottom: 20px; }
-  .item h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 1rem; margin: 6px 0 0; }
+
+  h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; margin: 56px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .item { margin-bottom: 26px; }
+  .item h3 { font-size: 1.1rem; font-weight: 600; margin: 0; }
   .item p { margin: 2px 0 0; }
-  .when { color: var(--muted); font-size: .88rem; }
-  .small { font-size: .9rem; }
-  ul { margin: 6px 0 0; padding-left: 20px; }
+  .when { color: var(--muted); font-size: .95rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: .98rem; }
+  ul { margin: 8px 0 0; padding-left: 22px; }
   li { margin-bottom: 8px; }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; font-size: .92rem; }
   dl { margin: 0; }
-  dt { font-weight: 600; margin-top: 10px; }
+  dt { font-weight: 600; margin-top: 12px; }
   dd { margin: 0; color: var(--muted); }
-  footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--muted); font-size: .98rem; }
+  summary:hover { color: var(--text); }
+  details .item { margin-top: 18px; }
+  footer { margin-top: 64px; color: var(--muted); font-size: .9rem; }
+
+  /* Side art */
+  .aside { align-self: start; position: sticky; top: 56px; }
+  @media (max-width: 920px) { .aside { position: static; } }
+  .art { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
+  @media (max-width: 920px) { .art { max-width: 240px; margin: 0 auto; } .caption { display: none; } }
+  .caption { margin: 10px 4px 0; font-size: .88rem; color: var(--muted); }
+
+  .rays { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+  .sunpulse { transform-box: fill-box; transform-origin: center; animation: pulse 4s ease-in-out infinite; }
+  .cloud-a { animation: drift 18s ease-in-out infinite alternate; }
+  .cloud-b { animation: drift 24s ease-in-out infinite alternate-reverse; }
+  .flow { stroke-dasharray: 6 14; animation: flow 1.6s linear infinite; }
+  .shine { opacity: 0; animation: shine 5s ease-in-out infinite; }
+  .win { animation: blink 3.2s ease-in-out infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(26px); } }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  @keyframes shine { 0%, 100% { opacity: 0; } 50% { opacity: .16; } }
+  @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .rays, .sunpulse, .cloud-a, .cloud-b, .flow, .shine, .win { animation: none; } }
 </style>
 </head>
 <body>
-<main>
+<div class="page">
 
+<main>
   <header>
     <div>
       <h1>Siddiq Rossli</h1>
@@ -89,9 +145,25 @@
     </button>
   </header>
 
-  <p>I'm a final-year Computer Science (Hons.) student at UiTM Kuala Terengganu. My CGPA is 3.74 and I've made the Dean's List in every semester. I like building software that takes repetitive work off people's plates, and I'm looking for a graduate role in software development or data automation in Malaysia.</p>
-  <p>Right now I'm interning at ERS Energy, a solar energy company in Kuala Lumpur, doing data engineering work. I built a workflow that copies Sales Order data into Google Sheets, and I fixed the Operations team's monitoring dashboard after it stopped showing data.</p>
-  <p class="links" style="margin-top:-4px">
+  <div class="tabs">
+    <span class="label">Bio</span>
+    <div role="tablist">
+      <button class="tab" role="tab" id="tab-default" aria-selected="true" aria-controls="bio-default">Default</button>
+      <button class="tab" role="tab" id="tab-long" aria-selected="false" aria-controls="bio-long">Long</button>
+    </div>
+  </div>
+
+  <div class="bio" id="bio-default" role="tabpanel" aria-labelledby="tab-default">
+    <p>I'm a final-year Computer Science student at UiTM Kuala Terengganu, interning in data engineering at ERS Energy. I build software that takes repetitive work off people's plates, and I'm looking for a graduate role in software development or data automation in Malaysia.</p>
+  </div>
+  <div class="bio" id="bio-long" role="tabpanel" aria-labelledby="tab-long" hidden>
+    <p>I'm a final-year Computer Science (Hons.) student at UiTM Kuala Terengganu. My CGPA is 3.74 and I've made the Dean's List in every semester.</p>
+    <p>I like building software that takes repetitive work off people's plates: a hostel system that replaced paperwork, an app that turns lecture recordings into searchable text, and a data pipeline for solar power readings.</p>
+    <p>Right now I'm interning at ERS Energy, a solar energy company in Kuala Lumpur, doing data engineering work. I built a workflow that copies Sales Order data into Google Sheets, and I fixed the Operations team's monitoring dashboard after it stopped showing data.</p>
+    <p>Outside class, I started the UiTM Kuala Terengganu Chess Club and was its first President. I'm looking for a graduate role in software development or data automation in Malaysia.</p>
+  </div>
+
+  <p class="contact-links">
     <a href="mailto:siddiqrossli@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/siddiqrossli">LinkedIn</a>
     <a href="https://github.com/siddiqrossli">GitHub</a>
@@ -145,32 +217,36 @@
     <div class="links"><a href="https://github.com/siddiqrossli/Game-Review-Sentiment-Analysis-System">Code</a></div>
   </div>
 
-  <div class="item">
-    <h3>Fox Species Image Recognition</h3>
-    <p>Identifies fox species from photos with 98% accuracy, with a simple screen to upload and check images.</p>
-    <p class="when">MATLAB · neural network</p>
-    <div class="links"><a href="https://github.com/siddiqrossli/Fox-Image-Recognition-System">Code</a></div>
-  </div>
+  <details>
+    <summary>Show more projects</summary>
 
-  <div class="item">
-    <h3>LaskarGan</h3>
-    <p>A website where authors publish novels and readers search, review, bookmark and get recommendations. Estimated 80% less effort to find a novel.</p>
-    <p class="when">PHP · MySQL · JavaScript</p>
-    <div class="links"><a href="https://github.com/siddiqrossli/LaskarGan-Novel-Management-System">Code</a></div>
-  </div>
+    <div class="item">
+      <h3>Fox Species Image Recognition</h3>
+      <p>Identifies fox species from photos with 98% accuracy, with a simple screen to upload and check images.</p>
+      <p class="when">MATLAB · neural network</p>
+      <div class="links"><a href="https://github.com/siddiqrossli/Fox-Image-Recognition-System">Code</a></div>
+    </div>
 
-  <div class="item">
-    <h3>Kedai Makan Cik Siti Ordering System</h3>
-    <p>Restaurant ordering with menu management, automatic receipts, sales reports and order tracking. Estimated 70% less manual billing work.</p>
-    <p class="when">Oracle APEX · SQL</p>
-    <div class="links"><a href="https://github.com/siddiqrossli/Kedai-Makan-Cik-Siti-Ordering-System">Code</a></div>
-  </div>
+    <div class="item">
+      <h3>LaskarGan</h3>
+      <p>A website where authors publish novels and readers search, review, bookmark and get recommendations. Estimated 80% less effort to find a novel.</p>
+      <p class="when">PHP · MySQL · JavaScript</p>
+      <div class="links"><a href="https://github.com/siddiqrossli/LaskarGan-Novel-Management-System">Code</a></div>
+    </div>
 
-  <p class="small muted" style="margin-top:28px">More on GitHub:
-    <a href="https://github.com/siddiqrossli/UiTM-Club-Performance-Analytics-Dashboard">UiTM Club Performance Dashboard</a> (Power BI),
-    <a href="https://github.com/siddiqrossli/PantunTech-Malay-Pantun-Theme-Classification-System-Using-BERT-LSTM">PantunTech</a> (Malay pantun theme sorting with AI),
-    <a href="https://github.com/siddiqrossli/Blood-Cell-Cancer-Detection-System">Blood Cell Cancer Detection</a> (MATLAB),
-    <a href="https://github.com/siddiqrossli/Mali-Bakery-Ordering-System">Mali Bakery Ordering System</a> (Java).</p>
+    <div class="item">
+      <h3>Kedai Makan Cik Siti Ordering System</h3>
+      <p>Restaurant ordering with menu management, automatic receipts, sales reports and order tracking. Estimated 70% less manual billing work.</p>
+      <p class="when">Oracle APEX · SQL</p>
+      <div class="links"><a href="https://github.com/siddiqrossli/Kedai-Makan-Cik-Siti-Ordering-System">Code</a></div>
+    </div>
+
+    <p class="when">Also on GitHub:
+      <a href="https://github.com/siddiqrossli/UiTM-Club-Performance-Analytics-Dashboard">UiTM Club Performance Dashboard</a> (Power BI),
+      <a href="https://github.com/siddiqrossli/PantunTech-Malay-Pantun-Theme-Classification-System-Using-BERT-LSTM">PantunTech</a> (Malay pantun theme sorting with AI),
+      <a href="https://github.com/siddiqrossli/Blood-Cell-Cancer-Detection-System">Blood Cell Cancer Detection</a> (MATLAB),
+      <a href="https://github.com/siddiqrossli/Mali-Bakery-Ordering-System">Mali Bakery Ordering System</a> (Java).</p>
+  </details>
 
   <h2>Skills</h2>
   <dl>
@@ -210,6 +286,86 @@
   <footer>© 2026 Muhamad Siddiq Rossli</footer>
 </main>
 
+<aside class="aside" aria-hidden="true">
+  <svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--sky-top)"/>
+        <stop offset="1" stop-color="var(--sky-bottom)"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="500" fill="url(#sky)"/>
+
+    <!-- sun -->
+    <g class="sunpulse">
+      <g class="rays" stroke="var(--sun)" stroke-width="5" stroke-linecap="round">
+        <line x1="290" y1="58" x2="290" y2="74"/><line x1="290" y1="166" x2="290" y2="182"/>
+        <line x1="236" y1="120" x2="252" y2="120"/><line x1="328" y1="120" x2="344" y2="120"/>
+        <line x1="252" y1="82" x2="263" y2="93"/><line x1="317" y1="147" x2="328" y2="158"/>
+        <line x1="328" y1="82" x2="317" y2="93"/><line x1="263" y1="147" x2="252" y2="158"/>
+      </g>
+      <circle cx="290" cy="120" r="34" fill="var(--sun)"/>
+    </g>
+
+    <!-- clouds -->
+    <g class="cloud-a" fill="var(--cloud)">
+      <ellipse cx="90" cy="110" rx="42" ry="14"/><ellipse cx="68" cy="102" rx="22" ry="14"/><ellipse cx="108" cy="98" rx="24" ry="16"/>
+    </g>
+    <g class="cloud-b" fill="var(--cloud)" opacity=".85">
+      <ellipse cx="170" cy="190" rx="36" ry="11"/><ellipse cx="152" cy="184" rx="18" ry="11"/><ellipse cx="186" cy="181" rx="20" ry="13"/>
+    </g>
+
+    <!-- hills -->
+    <path d="M0 300 Q90 240 190 285 T400 270 V500 H0Z" fill="var(--hill-far)"/>
+    <path d="M0 340 Q120 290 230 330 T400 320 V500 H0Z" fill="var(--hill-mid)"/>
+    <path d="M0 400 Q140 355 260 392 T400 380 V500 H0Z" fill="var(--hill-near)"/>
+
+    <!-- data centre -->
+    <g>
+      <rect x="296" y="268" width="62" height="58" rx="4" fill="var(--panel)"/>
+      <g fill="var(--sun)">
+        <rect class="win" x="306" y="278" width="10" height="8" rx="1"/>
+        <rect class="win" x="324" y="278" width="10" height="8" rx="1" style="animation-delay:.8s"/>
+        <rect class="win" x="342" y="278" width="10" height="8" rx="1" style="animation-delay:1.6s"/>
+        <rect class="win" x="306" y="296" width="10" height="8" rx="1" style="animation-delay:2.2s"/>
+        <rect class="win" x="324" y="296" width="10" height="8" rx="1" style="animation-delay:.4s"/>
+        <rect class="win" x="342" y="296" width="10" height="8" rx="1" style="animation-delay:1.2s"/>
+      </g>
+    </g>
+
+    <!-- power line from panels to the data centre -->
+    <path d="M176 372 C226 372 250 340 300 326" fill="none" stroke="var(--panel-line)" stroke-width="2" opacity=".5"/>
+    <path class="flow" d="M176 372 C226 372 250 340 300 326" fill="none" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- solar panels -->
+    <g stroke="var(--panel-line)" stroke-width="1">
+      <g>
+        <polygon points="36,414 86,400 98,432 44,448" fill="var(--panel)"/>
+        <path d="M61 407 L71 440 M48 427 L92 415" fill="none"/>
+        <polygon class="shine" points="36,414 86,400 98,432 44,448" fill="var(--sun)" stroke="none"/>
+      </g>
+      <g>
+        <polygon points="98,396 148,382 160,414 106,430" fill="var(--panel)"/>
+        <path d="M123 389 L133 422 M110 409 L154 397" fill="none"/>
+        <polygon class="shine" style="animation-delay:1.2s" points="98,396 148,382 160,414 106,430" fill="var(--sun)" stroke="none"/>
+      </g>
+      <g>
+        <polygon points="160,378 210,364 222,396 168,412" fill="var(--panel)"/>
+        <path d="M185 371 L195 404 M172 391 L216 379" fill="none"/>
+        <polygon class="shine" style="animation-delay:2.4s" points="160,378 210,364 222,396 168,412" fill="var(--sun)" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- bushes -->
+    <g fill="var(--hill-mid)">
+      <circle cx="262" cy="404" r="16"/><circle cx="282" cy="410" r="12"/><circle cx="34" cy="470" r="22"/><circle cx="62" cy="480" r="16"/>
+    </g>
+  </svg>
+  <p class="caption">Solar power to data, a little loop.</p>
+</aside>
+
+</div>
+
 <script>
   var btn = document.getElementById("theme-toggle");
   function setLabel() {
@@ -222,6 +378,16 @@
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) {}
     setLabel();
+  });
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
   });
 </script>
 </body>
