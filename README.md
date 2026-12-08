@@ -1,7 +1,7 @@
 # Hi there, I'm Siddiq 👋
 
 <p align="left">
-  <strong>Muhamad Siddiq Rossli</strong> — a Computer Science student from Malaysia who likes turning messy, manual work into systems that simply run. I work across data pipelines, automation, web apps and machine learning, and I care most about understanding why something breaks before I try to fix it.
+  <strong>Muhamad Siddiq Rossli</strong> — a Computer Science Graduate from Malaysia who likes turning messy, manual work into systems that simply run. I work across data pipelines, automation, web apps and machine learning, and I care most about understanding why something breaks before I try to fix it.
 </p>
 
 ---
